@@ -1,23 +1,34 @@
-# Python Hello
+# Arrancar el sistema
 
-The most basic boilerplate to start a Python project at 4Geeks is to start your very first Python project from scratch.
+## Cómo debe arrancar
 
-## What to do next?
+- La API debe estar en ejecución antes de iniciar el agente.
+- Necesitas dos terminales abiertas al mismo tiempo: una para la API y otra para el agente.
 
-Open the `main.py` file and start writing your code.
-
-Execute your code by typing the following command on your terminal:
+### Terminal 1 — arrancar la API
 
 ```bash
-$ python main.py
+uvicorn api.app:app --reload
 ```
 
-You can create and include as many python files (a.k.a. modules) as you want using the import statements.
+### Terminal 2 — arrancar el agente
 
-## Requirements
+```bash
+python agent.py
+```
 
-Make sure you have Python installed in your computer. We strongly recommend [installing Python through Pyenv ](https://4geeks.com/how-to/what-is-pyenv-and-how-to-install-pyenv) to avoid version conflicts in the future.
+## Detener el sistema
 
-### Contributors
+Pulsa `Ctrl + C` en cada terminal para detener el proceso correspondiente. Detén primero el agente y luego la API. El fichero `conversation_log.csv` se escribe de forma incremental, por lo que no se pierde ningún dato al detener la ejecución a mitad de sesión.
 
-This template was built as part of the [4Geeks Python Resources](https://4geeks.com/technology/python) for learning at [4Geeks.com](https://4geeks.com) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and [many other contributors](https://github.com/4GeeksAcademy/python-hello/graphs/contributors).
+## Relanzar el agente
+
+Ejecuta `python agent.py` de nuevo en el Terminal 2. No es necesario reiniciar la API. El agente iniciará una nueva sesión, pero todo el historial de conversaciones anteriores permanecerá intacto en `conversation_log.csv`: las filas nuevas siempre se añaden, nunca se sobreescriben.
+
+## Instalar dependencias
+
+Con el entorno listo, instala las dependencias:
+
+```bash
+uv add fastapi uvicorn openai python-dotenv
+```
