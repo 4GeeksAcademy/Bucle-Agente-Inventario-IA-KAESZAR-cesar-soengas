@@ -1,0 +1,16 @@
+# Variables de entorno (mantener secretos fuera de Git)
+.env*
+!.env.example
+
+# Configuración local de VS Code
+.vscode/*
+!.vscode/extensions.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Archivos generados
+*.log
